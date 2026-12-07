@@ -3,9 +3,6 @@ class LogicPuzzle(EscapePuzzle):
         super().__init__(puzzle_name, answer)
         self.puzzle_name = "Logic Console"
         self.__answer = 15
-class LogicPuzzle(EscapePuzzle):
-    def __init__(self):
-        super().__init__(puzzle_name = "Logic Console", answer = 15)
 
     def display_puzzle(self):
         print("=====LOGIC CONSOLE=====")

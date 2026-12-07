@@ -1,6 +1,4 @@
-class CipherPuzzle(EscapePuzzle):
-    def __init__(self):
-        super().__init__(puzzle_name = "Cipher Terminal", answer = "PISAY")
+
 
 class CipherPuzzle(EscapePuzzle):
     def __init__(self):
@@ -20,7 +18,7 @@ class CipherPuzzle(EscapePuzzle):
             print("Hint: Move each letter one position backward in the alphabet. ;>")
 
         def check_answer(user_answer):
-            if user_answer.upper() = "PISAY":
+            if user_answer.strip().upper = "PISAY":
                 print("Cipher Terminal is: Solved!")
                 return True
             else:
@@ -28,7 +26,6 @@ class CipherPuzzle(EscapePuzzle):
                 print("Incorrect attempts ioncreases")
                 return False
 
-        
 
     def check_answer(self, user_answer):
         if self.__solved == False:

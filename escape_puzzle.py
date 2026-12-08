@@ -1,6 +1,5 @@
-import abstractmethod from abc
-
 from abc import ABC, abstractmethod
+
 class EscapePuzzle:
     def __init__(self, puzzle_name, answer):
         self.puzzle_name = puzzle_name

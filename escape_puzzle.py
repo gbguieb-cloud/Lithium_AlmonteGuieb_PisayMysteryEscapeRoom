@@ -33,10 +33,11 @@ class EscapePuzzle(ABC):
         return incorrect_attempts
 
     def is_locked_out(self):
-        if self.__solved = False
+        if self.__solved = False:
+            return 
 
         if incorrect_attempts = 3:
-            prinbt("YOU")
+            print("YOU ARE LOCKED OUT")
             return True
 
     @abstractmethod

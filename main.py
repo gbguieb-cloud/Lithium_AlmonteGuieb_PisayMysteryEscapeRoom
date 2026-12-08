@@ -1,9 +1,15 @@
 from game_system import escape_puzzles, view_progress, view_attempts, solve_current_puzzle
 
 def main():
-    puzzle = escape_puzzles[0]
+    i = 0
     choice = 0
     while choice != 4:
+        if i >= len(escape_puzzles):
+            break
+
+        puzzle = escape_puzzles[i]
+
+        print()
         print("=" * 35)
         print("     PISAY MYSTERY ESCAPE ROOM")
         print("=" * 35)
@@ -12,13 +18,19 @@ def main():
 
         if choice == 1:
             view_progress(puzzle)
+        
         elif choice == 2:
             solve_current_puzzle(puzzle)
+            if puzzle.get_status or puzzle.is_locked_out():
+                i += 1
+        
         elif choice == 3:
-            view_attempts(puzzle)
+            view_attempts()
+
         elif choice == 4:
             print("\nExiting the game. Goodbye!")
             break
+        
         else:
             print("\nInvalid choice. Please try again.")
 

@@ -16,20 +16,23 @@ class EscapePuzzle(ABC):
     def get_attempts(self):
         return self.__attempts
 
-    def is_correct(self, user_answer):
-        return user_answer == self.__answer
+     def is_correct(self, user_answer):
+        return user_answer.strip().upper() == self.__answer.strip().upper()
 
     def mark_solved(self):
         self.__solved = True
         return self.__solved
 
     def record_attempt(self):
-        if self.__attempts < 3:
-            self.__attempts += 1
+        self.__attempts += 1
+        return self.__attempts
 
     def is_locked_out(self):
-        if self.__attempts == 3:
-            return not self.__solved and self.__attempts >= 3
+        if self.__solved == False:
+            if self.__attempts >= 3:
+                print("==YOU ARE LOCKED OUT===")
+                return True
+        return False
 
     @abstractmethod
     def display_puzzle(self):

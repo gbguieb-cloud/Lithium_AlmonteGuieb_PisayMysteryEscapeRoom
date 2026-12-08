@@ -1,6 +1,6 @@
-from PisayMysteryEscapeRoom.cipher_puzzle import CipherPuzzle
-from PisayMysteryEscapeRoom.logic_puzzle import LogicPuzzle
-from PisayMysteryEscapeRoom.code_vault import CodeVault
+from cipher_puzzle import CipherPuzzle
+from logic_puzzle import LogicPuzzle
+from code_vault import CodeVault
 
 cipher_terminal = CipherPuzzle()
 logic_console = LogicPuzzle()
@@ -9,69 +9,66 @@ final_vault = CodeVault()
 escape_puzzles = [cipher_terminal, logic_console, final_vault]
 
 def run_puzzle(puzzle):
-    if puzzle.attempts == 3:
-        print("Security Warning: You have reached the third incorrect attempt.")
     puzzle.display_puzzle()
     user_answer = input("Enter your answer: ")
-    puzzle.check_answer(user_answer)
 
-    if puzzle.mark_solved() == True and puzzle.attempts <= 3:
-        print("Congratulations! You've solved the puzzle.")
+    if puzzle.check_answer(user_answer) == True:
+        puzzle.mark_solved = True
+        print("\nCongratulations! You've solved the puzzle.")
     else:
-        print("Incorrect answer.")
-        print(f"Incorrect Attempts: {puzzle.attempts}")
-        print(f"Remaining Attempts: {3 - puzzle.attempts}")
-
-    return puzzle.check_answer(user_answer)
+        if puzzle.get_attempts == 3:
+            print("Security Warning: You have reached the third incorrect attempt.")
+        print("\nOops! That's the incorrect answer.")
+        print(f"Incorrect Attempts: {puzzle.get_attempts}")
+        print(f"Remaining Attempts: {3 - puzzle.get_attempts}")
 
 def get_current_puzzle(puzzle):
-    allpuzzles = 0
-    if puzzle.get_status() == False:
-        return puzzle
     for puzzle in escape_puzzles:
-        if puzzle.get_status() == True:
-            allpuzzles += 1
-    if allpuzzles == len(escape_puzzles):
-        return None
+        if puzzle.get_status == False:
+            return puzzle
+        puzzle.is_locked_out()
+    return None
 
 def view_progress(puzzle):
-    if puzzle.mark_solved() == True:
-        progress = "SOLVED"
+    print("\n===== PUZZLE PROGRESS =====")
 
-    if puzzle.marked_solved() == False and puzzle.get_attempts() < 3:
-        progress = "AVAILABLE"
+    unsolved = False
 
-    if puzzle.get_attempts() == 3:
-        progress = "SECURITY LOCKED"
+    for i, puzzle in enumerate(escape_puzzles, start=1):
+        if puzzle.mark_solved == True:
+            status = "SOLVED"
 
-    if puzzle.marked_solved() == False and puzzle.get_attempts() == 0:
-        progress = "LOCKED"
-
-    print("===== PUZZLE PROGRESS =====")
-    for puzzle in escape_puzzles:
-        print(f"{puzzle}. {puzzle.puzzle_name} - {progress}")
+        elif not unsolved:
+            unsolved = True
+            if puzzle.get_attempts >= 3:
+                status = "SECURITY LOCKED"
+            else:
+                status = "AVAILABLE"
+        
+        else:
+            status = "LOCKED"
+        
+        print(f"{i}. {puzzle.puzzle_name} - {status}")
 
 def view_attempts():
     print("===== INCORRECT ATTEMPTS =====")
     for puzzle in escape_puzzles:
-        print(f"{puzzle.puzzle_name}: {puzzle.get_attempts()}")
-    print("------------------------------")
-    print(f"\nTotal Incorrect Attempts: {sum(puzzle.get_attempts() for puzzle in escape_puzzles)}")
+        print(f"{puzzle.puzzle_name}: {puzzle.get_attempts}")
+    print("\n------------------------------")
+    print(f"Total Incorrect Attempts: {sum(puzzle.get_attempts for puzzle in escape_puzzles)}")
 
 def solve_current_puzzle(puzzle):
-    get_current_puzzle(puzzle)
-    if get_current_puzzle(puzzle) == None:
-        print("=" * 35)
-        print("        ESCAPE SUCCESSFUL!\n You have unlocked the laboratory")
-        print("=" * 35)
-    
-    elif puzzle.is_locked_out() == True:
+    if puzzle.is_locked_out == True:
         print("Security Warning: You have reached the third incorrect attempt.")
 
     else:
         run_puzzle(puzzle)
-        if puzzle.is_correct() == True:
+        if puzzle.mark_solved == True:
             if get_current_puzzle(puzzle) != None:
                 print(f"\nThe next puzzle is available:\n{get_current_puzzle(puzzle).puzzle_name}")
-        else:
-            print("menu")
+
+    if get_current_puzzle(puzzle) == None:
+        print()
+        print("=" * 35)
+        print("        ESCAPE SUCCESSFUL!\n You have unlocked the laboratory")
+        print("=" * 35)
